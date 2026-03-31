@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Love | موقع الحب</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:Tahoma,Arial;
+    direction:rtl;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    overflow-x:hidden;
+}
+
+header{
+    text-align:center;
+    padding:40px 20px;
+    color:white;
+}
+
+header h1{
+    font-size:45px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+header p{
+    font-size:20px;
+    margin-top:10px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+nav{
+    text-align:center;
+    padding:15px;
+    background:rgba(255,255,255,0.2);
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    margin:0 15px;
+    font-weight:bold;
+}
+
+section{
+    padding:60px 20px;
+    text-align:center;
+}
+
+.card{
+    background:white;
+    max-width:750px;
+    margin:20px auto;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 15px 35px rgba(0,0,0,.2);
+}
+
+img{
+    width:100%;
+    border-radius:20px;
+    margin-top:15px;
+    transition:0.4s;
+}
+
+img:hover{
+    transform:scale(1.05);
+}
+
+button{
+    margin-top:20px;
+    background:#ff4d6d;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#e63950;
+}
+
+#message{
+    margin-top:15px;
+    color:#e63950;
+    font-size:18px;
+    font-weight:bold;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    color:white;
+    background:rgba(0,0,0,0.2);
+    margin-top:40px;
+}
+
+.heart{
+    position:fixed;
+    bottom:-10px;
+    font-size:20px;
+    animation:floatUp 6s linear infinite;
+    color:white;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0);opacity:1}
+    to{transform:translateY(-100vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>❤ Loza ❤</h1>
+<p>إلى يوستينا ❤️</p>
+</header>
+
+<nav>
+<a href="#about">love</a>
+<a href="#quotes">كلام جميل</a>
+</nav>
+
+<section id="about">
+<div class="card">
+<h2>بحبك</h2>
+
+<!-- صورتين جنب بعض -->
+<div style="display:flex; gap:10px;">
+ <img src="love1.png" style="width:49%; border-radius:20px;">
+  <img src="love.png" style="width:49%; border-radius:20px;">
+</div>
+
+<p>
+يا ياسو يا اجمل شخص عرفت فى حياتى انا بحبك و ياريت مكنيش زعلانه منى من ايه بسبب كان بحبك
+</p>
+
+<button onclick="showMessage()">اضغطي هنا 💌</button>
+<div id="message"></div>
+</div>
+</section>
+
+<section id="quotes">
+<div class="card">
+<h2>I love you Loza</h2>
+<p>عرفتك صدفه و كنت احلا صدفه حصلت فى حياتى</p>
+<p>يا أجمل شخص في الدنيا</p>
+<p>بحبك و بعشقك و انا مقدرش استغنا عنك يا اجمل شخص فى الدونيا</p>
+</div>
+</section>
+
+<footer>
+<p> يارب يكون عجبك</p>
+</footer>
+
+<!-- مشغل الموسيقى الرومانسية -->
+<audio id="romanticMusic" autoplay loop>
+  <source src="romance.mp3" type="audio/mpeg">
+  متصفحك لا يدعم الموسيقى
+</audio>
+
+<script>
+function showMessage(){
+    const msg=document.getElementById("message");
+    msg.innerText="بعشق امك يا لوزه ❤️";
+}
+
+setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+
+},1000);
+</script>
+
+</body>
+</html>
